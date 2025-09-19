@@ -2,6 +2,8 @@
 import Navbar from './components/Navbar';
 import Headers from './components/Header';
 import About from './components/About';
+import Services from './components/Services';
+import Works from './components/Works';
 
 export default function Home() {
   return (
@@ -9,6 +11,8 @@ export default function Home() {
     <Navbar />
     <Headers />
     <About/>
+    <Services />
+    <Works />
     </>
   );
 }
