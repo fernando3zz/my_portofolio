@@ -41,7 +41,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
       {/* Navbar - Background lebih gelap saat scroll */}
       <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300
         ${isScroll 
-          ? "bg-white/80 backdrop-blur-lg shadow-sm dark:bg-dark-theme  dark:shadow-white/20" 
+          ? "bg-white/80 backdrop-blur-lg shadow-sm dark:bg-dark-theme  dark:shadow-white/10" 
           : ""
         }`}>
         
