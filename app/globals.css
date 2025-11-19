@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
-*{
-  font-family: Otfit;
+* {
+  font-family: Outfit, sans-serif;
 }
 
-.bg-\[url\(\"\/footer-bg-color\.png\"\)\] {
-  background-image: url('/footer-bg-color.png');
+@variant dark (&:is(.dark, .dark *));
+
+@theme {
+  /* Colors - format RGB (tanpa #, dipisah spasi) */
+  --color-light-hover: 255 0 0;        /* #ff0000 */
+  --color-dark-hover: 42 0 74;         /* #2a004a */
+  --color-dark-theme: 17, 0, 31;         /* #11001f */
+  
+  /* Font Families */
+  --font-family-outfit: "Outfit", sans-serif;
+  --font-family-ovo: "Ovo", serif;
+  
+  /* Shadows */
+  --shadow-black: 4px 4px 0px #000;
+  --shadow-white: 4px 4px 0px #fff;
+  
+  /* Grid */
+  --grid-template-columns-auto: repeat(auto-fit, minmax(200px, 1fr));
 }
