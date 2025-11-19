@@ -3,3 +3,7 @@
 *{
   font-family: Otfit;
 }
+
+.bg-\[url\(\"\/footer-bg-color\.png\"\)\] {
+  background-image: url('/footer-bg-color.png');
+}
