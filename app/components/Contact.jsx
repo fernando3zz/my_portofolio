@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { assets } from '@/assets/assets'
-import React, { useState } from 'react'
+
 
 const Contact = () => {
   
@@ -12,7 +12,7 @@ const Contact = () => {
     setResult("Sending....");
     const formData = new FormData(event.target);
 
-    formData.append("access_key", "YOUR_ACCESS_KEY_HERE");
+    formData.append("access_key", "9d8ef704-fe0d-4a1e-a388-4fda9af5e61e");
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -57,7 +57,7 @@ const Contact = () => {
         <button type='submit' className='py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white 
         rounded-full mx-auto hover:bg-black duration-500 '
         >Submit now <Image src={assets.right_arrow_white} alt='' className='w-4' /></button>
-        <p className='mt-4'>sending....</p>
+        <p className='mt-4'>{result}</p>
       </form>
     </div>
   )
