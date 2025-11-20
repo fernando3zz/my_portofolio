@@ -46,7 +46,7 @@ const About = ({isDarkMode}) => {
             ))}
           </ul>
           
-          <h4 className="my-6 text-gray-700 font-ovo dark:text-white">
+          <h4 className="my-6 text-gray-700 font-ovo dark:text-white/80">
             Tools I use
           </h4>
           
