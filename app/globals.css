@@ -8,9 +8,9 @@
 
 @theme {
   /* Colors - format RGB (tanpa #, dipisah spasi) */
-  --color-light-hover: 255 0 0;        /* #ff0000 */
+  --color-light-hover: 252 244 244;        
   --color-dark-hover: 42 0 74;         /* #2a004a */
-  --color-dark-theme: 17, 0, 31;         /* #11001f */
+  --color-dark-theme: 17 0 31;         /* #11001f */
   
   /* Font Families */
   --font-family-outfit: "Outfit", sans-serif;
@@ -22,4 +22,51 @@
   
   /* Grid */
   --grid-template-columns-auto: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Tambahkan utilities eksplisit untuk memastikan hover work */
+@layer utilities {
+  .bg-lightHover {
+    background-color: rgb(var(--color-light-hover));
+  }
+  
+  .hover\:bg-lightHover:hover {
+    background-color: rgb(var(--color-light-hover));
+  }
+  
+  .bg-darkHover {
+    background-color: rgb(var(--color-dark-hover));
+  }
+  
+  .hover\:bg-darkHover:hover {
+    background-color: rgb(var(--color-dark-hover));
+  }
+  
+  .bg-darkTheme {
+    background-color: rgb(var(--color-dark-theme));
+  }
+  
+  .text-lightHover {
+    color: rgb(var(--color-light-hover));
+  }
+  
+  .text-darkHover {
+    color: rgb(var(--color-dark-hover));
+  }
+  
+  .hover\:shadow-black:hover {
+    box-shadow: var(--shadow-black);
+  }
+  
+  .hover\:shadow-white:hover {
+    box-shadow: var(--shadow-white);
+  }
+  
+  .shadow-black {
+    box-shadow: var(--shadow-black);
+  }
+  
+  .shadow-white {
+    box-shadow: var(--shadow-white);
+  }
 }
