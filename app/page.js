@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import Contact from './components/Contact';
 import Headers from './components/Header';
 import About from './components/About';
-import Services from './components/Services';
+import Skills from './components/Skills';
 import Works from './components/Work';
 import Footer from './components/Footer';
 import { useEffect, useState } from 'react';
@@ -37,7 +37,7 @@ export default function Home() {
     <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
     <Headers isDarkMode={isDarkMode} />
     <About isDarkMode={isDarkMode} />
-    <Services isDarkMode={isDarkMode} />
+    <Skills isDarkMode={isDarkMode} />
     <Works isDarkMode={isDarkMode} />
     <Contact isDarkMode={isDarkMode} />
     <Footer isDarkMode={isDarkMode} />
