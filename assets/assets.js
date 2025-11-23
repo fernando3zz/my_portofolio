@@ -7,7 +7,7 @@ import project_icon from './project-icon.png';
 import project_icon_dark from './project-icon-dark.png';
 import vscode from './vscode.png';
 import node from './node.png';
-import figma from './figma.png';
+import typescript from './typescript.png';
 import git from './git.png';
 import mysql from './mysql.png';
 import right_arrow_white from './right-arrow-white.png';
@@ -27,14 +27,22 @@ import menu_black from './menu-black.png';
 import menu_white from './menu-white.png';
 import close_black from './close-black.png';
 import close_white from './close-white.png';
-import web_icon from './web-icon.png';
-import mobile_icon from './mobile-icon.png';
-import ui_icon from './ui-icon.png';
-import graphics_icon from './graphics-icon.png';
+
+
+
+
 import right_arrow from './right-arrow.png';
 import send_icon from './send-icon.png';
 import right_arrow_bold from './right-arrow-bold.png';
 import right_arrow_bold_dark from './right-arrow-bold-dark.png';
+import html from './html.png';
+import css from './css.png';
+import javascript from './javascript.png';
+import reactjs from './reactjs.png';
+import nextjs from './nextjs.png';
+import tailwind from './tailwind.png';
+import nodejs from './nodejs.png';
+import git_icon from './git-icon.png';
 
 export const assets = {
     user_image,
@@ -46,7 +54,7 @@ export const assets = {
     project_icon_dark,
     vscode,
     node,
-    figma,
+    typescript,
     git,
     mysql,
     right_arrow_white,
@@ -66,14 +74,18 @@ export const assets = {
     menu_white,
     close_black,
     close_white,
-    web_icon,
-    mobile_icon,
-    ui_icon,
-    graphics_icon,
     right_arrow,
     send_icon,
     right_arrow_bold,
-    right_arrow_bold_dark
+    right_arrow_bold_dark,
+    html,
+    css,
+    javascript,
+    reactjs,
+    nextjs,
+    tailwind,
+    nodejs,
+    git_icon
 };
 
 export const workData = [
@@ -100,15 +112,21 @@ export const workData = [
 ]
 
 export const serviceData = [
-    { icon: assets.web_icon, title: 'Web design', description: 'Web development is the process of building, programming...', link: '' },
-    { icon: assets.mobile_icon, title: 'Mobile app', description: 'Mobile app development involves creating software for mobile devices...', link: '' },
-    { icon: assets.ui_icon, title: 'UI/UX design', description: 'UI/UX design focuses on creating a seamless user experience...', link: '' },
-    { icon: assets.graphics_icon, title: 'Graphics design', description: 'Creative design solutions to enhance visual communication...', link: '' },
+    { icon: assets.html, title: 'HTML'},
+    { icon: assets.css, title: 'CSS'},
+    { icon: assets.javascript, title: 'JavaScript'},
+    { icon: assets.reactjs, title: 'React.js'},
+    { icon: assets.typescript, title: 'TypeScript' },
+    { icon: assets.tailwind, title: 'Tailwind CSS'},
+    { icon: assets.nextjs, title: 'Next.js'},
+    { icon: assets.nodejs, title: 'Node.js'},
+    { icon: assets.git_icon, title: 'Git'},
+    { icon: assets.mysql, title: 'MySQL'},
 ]
 
 export const infoList = [
-    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'HTML, CSS, JavaScript React Js, Next Js' },
-    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Education', description: 'B.Tech in Computer Science' },
+    { icon: assets.code_icon, iconDark: assets.code_icon_dark, title: 'Languages', description: 'HTML, CSS, JavaScript React/TypeScript Js, Next Js, tailwind '  },
+    { icon: assets.edu_icon, iconDark: assets.edu_icon_dark, title: 'Hard Skills', description: 'SMK Negeri 1 Majalengka majoring in Software Engineering' },
     { icon: assets.project_icon, iconDark: assets.project_icon_dark, title: 'Projects', description: 'Built more than 5 projects' }
 ];
 
