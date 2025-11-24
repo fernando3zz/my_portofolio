@@ -1,109 +1,211 @@
 import Image from 'next/image';
 import React from 'react';
-import { assets, infoList, toolsData } from '@/assets/assets';
+import { assets } from '@/assets/assets';
 import { motion } from 'motion/react';
+
+const educationData = [
+  {
+    id: 1,
+    institution: 'Universitas Komputer Indonesia (UNIKOM)',
+    degree: ' Bachelor of Computer Science',
+    period: '2025 - Now',
+    location: 'Bandung, Indonesia',
+    status: 'Current',
+    description: "Pursuing a Bachelor's degree in Computer Science with focus on software development, algorithms, and data structures.",
+    isGraduated: false
+  },
+  {
+    id: 2,
+    institution: 'SMK Negeri 1 Majalengka',
+    degree: 'Rpl (Rekayasa Perangkat Lunak) - Software Engineering',
+    period: '2022 - 2025',
+    location: 'Majalengka, Indonesia',
+    status: 'Graduated',
+    description: 'Graduated from a Software Engineering (RPL) program with core skills in programming, web development, and software development fundamentals.',
+    isGraduated: true
+  }
+];
+
+const GraduationIcon = () => (
+  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+  </svg>
+);
+
+const CalendarIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+  </svg>
+);
+
+const LocationIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+);
 
 const About = ({isDarkMode}) => {
   return (
-    <motion.div id="about" className="w-full px-[12%] py-10 scroll-mt-20"
-    initial={{ opacity: 0}}
-    whileInView={{ opacity: 1}}
-    transition={{ duration: 1}}>
-      
-      <motion.h4 
-      initial={{ opacity: 0, y: -20}}
-      whileInView={{ opacity: 1, y: 0}}
-      transition={{ duration: 0.5, delay: 0.3}}
-      className="text-center mb-2 text-lg font-ovo">Introduction</motion.h4>
-      <motion.h2
-      initial={{ opacity: 0, y: -20}}
-      whileInView={{ opacity: 1, y: 0}}
-      transition={{ duration: 0.5, delay: 0.5}}
-      className="text-center text-5xl font-ovo">About me</motion.h2>
-
-      <motion.div
+    <motion.div 
+      id="about" 
+      className="w-full px-[12%] py-10 scroll-mt-20"
       initial={{ opacity: 0}}
       whileInView={{ opacity: 1}}
-      transition={{ duration: 0.8}}
-      className="flex w-full flex-col lg:flex-row items-center gap-20 my-20">
-      <motion.div 
-      initial={{ opacity: 0, scale: 0.9}}
-      whileInView={{ opacity: 1, scale: 1}}
-      transition={{ duration: 0.6}}
-        className="w-60 sm:w-80 rounded-3xl max-w-none">
+      transition={{ duration: 1}}
+    >
+      
+      {/* Header About Me */}
+      <motion.h4 
+        initial={{ opacity: 0, y: -20}}
+        whileInView={{ opacity: 1, y: 0}}
+        transition={{ duration: 0.5, delay: 0.3}}
+        className="text-center mb-2 text-lg font-ovo"
+      >
+        Introduction
+      </motion.h4>
+      
+      <motion.h2
+        initial={{ opacity: 0, y: -20}}
+        whileInView={{ opacity: 1, y: 0}}
+        transition={{ duration: 0.5, delay: 0.5}}
+        className="text-center text-5xl font-ovo mb-20"
+      >
+        About me
+      </motion.h2>
+
+      {/* About Me Section - Image and Text side by side */}
+      <motion.div
+        initial={{ opacity: 0}}
+        whileInView={{ opacity: 1}}
+        transition={{ duration: 0.8}}
+        className="flex w-full flex-col lg:flex-row items-start lg:items-center gap-10 mb-10 relative"
+
+      >
+        {/* Left Side - Image */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9}}
+          whileInView={{ opacity: 1, scale: 1}}
+          transition={{ duration: 0.6}}
+          className="w-full lg:w-[350px] flex-shrink-0"
+        >
           <Image
             src={assets.user_image}
             alt="user"
             className="w-full rounded-3xl"
           />
         </motion.div>
+        
+        {/* Right Side - Text and Education Background */}
         <motion.div
-        initial={{ opacity: 0}}
-        whileInView={{ opacity: 1}}
-        transition={{ duration: 0.6, delay: 0.8}}
-        className="flex-1">
-          <p className="mb-10 max-w-2xl font-ovo">
+          initial={{ opacity: 0}}
+          whileInView={{ opacity: 1}}
+          transition={{ duration: 0.6, delay: 0.8}}
+          className="flex-1 w-full"
+        >
+          {/* Description Text */}
+          <p className="mb-10 font-ovo leading-relaxed text-base">
             I'm a graduate of SMK Negeri 1 Majalengka majoring in Software Engineering.
             I have internship experience as Front-End Developer at PT Svara Inovasi Indonesia with expertise in HTML, CSS, JavaScript, and React.
             Accustomed to working in a team, fast learner, and ready to contribute in developing responsive and user-friendly web applications.
           </p>
 
-          <motion.ul 
-          initial={{ opacity: 0}}
-          whileInView={{ opacity: 1}}
-          transition={{ duration: 0.8, delay: 1}}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
-            {infoList.map(({ icon, iconDark, title, description }, index) => (
-              <motion.li 
-              whhileInView={{ scale: 1.05}}
-                key={index}
-                className="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer 
-                  bg-white hover:bg-lightHover hover:-translate-y-1 duration-500 hover:shadow-black
-                  dark:bg-transparent dark:border-white/50 dark:hover:bg-[rgba(42,0,74,0.9)] dark:hover:shadow-white"
-              >
-                <Image 
-                  src={isDarkMode ? iconDark : icon} 
-                  alt={title} 
-                  className="w-7 mt-3" 
-                />
-                <h3 className="my-4 font-semibold text-gray-700 dark:text-white">
-                  {title}
-                </h3>
-                <p className="text-gray-600 text-sm dark:text-white/80">
-                  {description}
-                </p>
-              </motion.li>
-            ))}
-          </motion.ul>
-          
-          <motion.h4
-          initial={{ opacity: 0, y: 20}}
-          whileInView={{ opacity: 1, y: 0}}
-          transition={{ duration: 0.5, delay: 1.3}}
-          className="my-6 text-gray-700 font-ovo dark:text-white/80">
-            Tools I use
-          </motion.h4>
-          
-          <motion.ul
-          initial={{ opacity: 0}}
-          whileInView={{ opacity: 1}}
-          transition={{ duration: 0.6, delay: 1.5}}
-          className="flex items-center gap-3 sm:gap-6">
-            {toolsData.map((tool, index) => (    
-              <motion.li 
-              whileInHover={{ scale: 1.05}}
-                key={index}  
-                className="flex items-center justify-center w-12 sm:w-14 aspect-square 
-                  border border-gray-400 rounded-lg cursor-pointer bg-white
-                  hover:-translate-y-1 duration-500 hover:bg-gray-100
-                  dark:bg-transparent dark:border-white/50 dark:hover:bg-[rgba(42,0,74,0.6)]"
-              >  
-                <Image src={tool} alt="tool" className="w-5 sm:w-7" />
-              </motion.li>
-            ))}
-          </motion.ul>
+          {/* Education Background Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1 }}
+            className="w-full"
+          >
+            {/* Education Header */}
+            <div className="mb-8">
+              <h2 className="text-4xl font-ovo mb-3">
+                <span className="">Education</span>{' '}
+                <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>Background</span>
+              </h2>
+            </div>
+
+            {/* Education Cards */}
+            <div className="space-y-5">
+              {educationData.map((edu, index) => (
+                <motion.div
+                  key={edu.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 1.2 + index * 0.15 }}
+                  whileHover={{ scale: 1.01 }}
+                  className={`
+  border rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-black 
+                     hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-[rgba(42,0,74,0.9)]
+                     dark:hover:shadow-white
+  ${isDarkMode 
+    ? 'bg-darkHover/30 border-white/20 hover:bg-darkHover/50' 
+    : 'bg-white/50 border-gray-200 hover:bg-white hover:shadow-md'
+  }
+  transition-all duration-300
+`}
+                >
+                  {/* Header Row */}
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-start gap-3">
+                      <div className="text-blue-500 mt-0.5">
+                        <GraduationIcon />
+                      </div>
+                      <div>
+                        <h3 className={`text-xl font-semibold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                          {edu.institution}
+                        </h3>
+                      </div>
+                    </div>
+                    
+                    {/* Status Badge */}
+                    <span
+                      className={`
+                        px-3 py-1 rounded-full text-xs font-medium flex-shrink-0
+                        ${edu.isGraduated 
+                          ? isDarkMode 
+                            ? 'bg-gray-700 text-gray-200' 
+                            : 'bg-gray-100 text-gray-800'
+                          : 'bg-blue-500 text-white'
+                        }
+                      `}
+                    >
+                      {edu.status}
+                    </span>
+                  </div>
+
+                  {/* Degree */}
+                  <h4 className={`text-base mb-3 ml-9 ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                    {edu.degree}
+                  </h4>
+
+                  {/* Info Row */}
+                  <div className="flex flex-wrap items-center gap-4 mb-3 ml-9">
+                    <div className="flex items-center gap-2 text-sm">
+                      <CalendarIcon />
+                      <span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+                        {edu.period}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm">
+                      <LocationIcon />
+                      <span className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+                        {edu.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <p className={`text-sm leading-relaxed ml-9 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    {edu.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </motion.div>
       </motion.div>
+
     </motion.div>
   );
 };
