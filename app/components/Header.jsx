@@ -38,8 +38,8 @@ const Header = () => {
                         initial={{ y: 30, scale: 0, opacity: 0}}
                         whileInView={{ y: 0, opacity: 1, scale: 1}}
                         transition={{ duration: 0.6, delay: 1 }}
-                         className='px-10 py-3 border border-white rounded-full
-                          bg-black text-white flex items-center gap-2 dark:bg-transparent'> 
+                         className='px-10 py-3 border border-white rounded-full hover:-translate-y-1 cursor-pointer
+                          bg-black/80 text-white flex items-center gap-2 dark:bg-transparent mx-auto hover:bg-black duration-500  dark:border-[0.5px] dark:hover:bg-[rgba(42,0,74,0.9)]'> 
                             Contact Me
                              <Image  src={assets.right_arrow_white} alt='' className='w-4 '/>
                              </motion.a>
@@ -48,9 +48,11 @@ const Header = () => {
                          initial={{ y: 30, scale: 0, opacity: 0}}
                          whileInView={{ y: 0, opacity: 1, scale: 1}}
                          transition={{ duration: 0.6, delay: 1.2 }}
-                         href="/sample-resume.pdf" download 
+                         href="/CV-Fernando.pdf" download target="_blank" rel="noopener noreferrer"
                          className='px-10 py-3 border rounded-full border-gray-500 flex 
-                         items-center gap-2 bg-white dark:text-black'> 
+                         items-center gap-2 bg-white dark:text-black shadow-sm cursor-pointer 
+                     hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-lightHover
+                     '> 
                             my resume
                              <Image  src={assets.download_icon} alt='' className='w-4 '/>
                         
