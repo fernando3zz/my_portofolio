@@ -41,7 +41,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
       {/* Navbar */}
       <nav
-        className={`relative w-full fixed px-5 lg:px-7 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300
+        className={`relative w-full px-5 lg:px-7 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300
   ${
     isScroll
       ? "bg-white/80 backdrop-blur-lg shadow-sm dark:bg-dark-theme dark:shadow-white/10"
