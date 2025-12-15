@@ -1,7 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
 import { assets } from '@/assets/assets'
-import { is } from './../../.next/static/chunks/ca775_next_dist_shared_lib_2ed8f620._';
 
 const Footer = ({isDarkMode}) => {
   return (
