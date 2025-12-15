@@ -62,7 +62,7 @@ const Contact = () => {
       initial={{ opacity: 0}}
       whileInView={{ opacity: 1}}
       transition={{ duration: 0.5, delay: 0.9 }} 
-      onSubmit={onSubmit} lassName='max-w-2xl mx-auto'> 
+      onSubmit={onSubmit} className='max-w-2xl mx-auto'> 
         <div className='grid grid-cols-auto gap-6 mt-10 mb-8'>
 
             <motion.input 
@@ -92,7 +92,9 @@ const Contact = () => {
 
         <motion.button
         whileHover={{ scale: 1.05 }}
-        transition={{ duration: 0.3 }}
+        initial={{ y: 30, scale: 0, opacity: 0}}
+        whileInView={{ y: 0, opacity: 1, scale: 1}}
+         transition={{ duration: 0.6, delay: 1 }}
         type='submit' className='py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white 
         rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-[rgba(42,0,74,0.9)]'
         >Submit now <Image src={assets.right_arrow_white} alt='' className='w-4' /></motion.button>

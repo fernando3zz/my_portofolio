@@ -101,8 +101,7 @@ const About = ({isDarkMode}) => {
           initial={{ opacity: 0}}
           whileInView={{ opacity: 1}}
           transition={{ duration: 0.6, delay: 0.8}}
-          className="flex-1 w-full"
-        >
+          className="flex-1 w-full"  >
           {/* Description Text */}
           <p className="mb-10 font-ovo leading-relaxed text-base">
             I'm a graduate of SMK Negeri 1 Majalengka majoring in Software Engineering.
@@ -134,16 +133,10 @@ const About = ({isDarkMode}) => {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 1.2 + index * 0.15 }}
                   whileHover={{ scale: 1.01 }}
-                  className={`
-  border rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-black 
-                     hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-[rgba(42,0,74,0.9)]
-                     dark:hover:shadow-white
-  ${isDarkMode 
-    ? 'bg-darkHover/30 border-white/20 hover:bg-darkHover/50' 
-    : 'bg-white/50 border-gray-200 hover:bg-white hover:shadow-md'
-  }
-  transition-all duration-300
-`}
+                  className={`border rounded-2xl p-6 shadow-sm cursor-pointer hover:shadow-black hover:bg-lightHover
+                     hover:-translate-y-1 duration-500 dark:hover:bg-[rgba(42,0,74,0.9)] dark:hover:shadow-white
+                    ${isDarkMode ? 'bg-darkHover/30 border-white/20 hover:bg-darkHover/50' :
+                       'bg-white/50 border-gray-200 hover:bg-white hover:shadow-md'} transition-all duration-300`}
                 >
                   {/* Header Row */}
                   <div className="flex items-start justify-between mb-3">

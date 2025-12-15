@@ -27,10 +27,6 @@ import menu_black from './menu-black.png';
 import menu_white from './menu-white.png';
 import close_black from './close-black.png';
 import close_white from './close-white.png';
-
-
-
-
 import right_arrow from './right-arrow.png';
 import send_icon from './send-icon.png';
 import right_arrow_bold from './right-arrow-bold.png';
@@ -43,6 +39,10 @@ import nextjs from './nextjs.png';
 import tailwind from './tailwind.png';
 import nodejs from './nodejs.png';
 import git_icon from './git-icon.png';
+import pokelib from './pokelib-1.png';
+import quote from './quote-1.png';
+import officely from './officely-1.png';
+import karomah from './karomah-1.png';
 
 export const assets = {
     user_image,
@@ -85,29 +85,29 @@ export const assets = {
     nextjs,
     tailwind,
     nodejs,
-    git_icon
+    git_icon,
 };
 
 export const workData = [
     {
-        title: 'Frontend project',
-        description: 'Web Design',
-        bgImage: '/work-1.png',
+        title: 'Officely',
+        description: "The Officely Company website is a digital platform that represents the company's identity professionally through modern, informative, and responsive design.",
+        bgImage: officely,
     },
     {
-        title: 'Geo based app',
-        description: 'Mobile App',
-        bgImage: '/work-2.png',
+        title: 'Karomah',
+        description: 'The Karomah website is a learning platform for documenting daily activities during Ramadan with a modern and responsive design.',
+        bgImage: karomah,
     },
     {
-        title: 'Photography site',
-        description: 'Web Design',
-        bgImage: '/work-3.png',
+        title: 'PokeLib',
+        description: 'Pokelib is a Pokémon catalogue website that allows you to edit Pokémon cards with a simple, modern, and responsive design.',
+        bgImage: pokelib,
     },
     {
-        title: 'UI/UX designing',
-        description: 'UI/UX Design',
-        bgImage: '/work-4.png',
+        title: 'Quote Random',
+        description: 'Quote Random Generator is a website that presents a collection of quotes from influential figures with a simple, modern, and responsive design.',
+        bgImage: quote,
     },
 ]
 

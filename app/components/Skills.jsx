@@ -15,9 +15,9 @@ const Skills = () => {
       initial={{ y: -20, opacity: 0}}
       whileInView={{ y: 0, opacity: 1}}
       transition={{ duration: 0.5, delay: 0.5 }} 
-      className="text-center text-5xl font-Ovo">Skills. </motion.h2>
+      className="text-center text-5xl font-Ovo">Skills.</motion.h2>
 
-      <motion.p
+      <motion.div
       initial={{opacity: 0}}
       whileInView={{opacity: 1}}
       transition={{ duration: 0.5, delay: 0.7 }} 
@@ -29,7 +29,7 @@ const Skills = () => {
                 loop: true,
                  }}
                 />
-            </motion.p>
+            </motion.div>
 
     <motion.div
     initial={{opacity: 0}}
@@ -38,9 +38,10 @@ const Skills = () => {
     className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 my-10">
                 {serviceData.map(({icon, title}, index)=>(
                     <motion.div
-                    whhileHover={{ scale: 1.05 }}
-                     key={index} className='border border-gray-400 rounded-lg items-center flex flex-col text-center
-                     px-8 py-12 hover:shadow-black cursor-pointer 
+                     whileHover={{ scale: 1.05 }}
+                     key={index} 
+                     className='border border-gray-400 rounded-lg items-center flex flex-col text-center
+                     px-8 py-6 hover:shadow-black cursor-pointer 
                      hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-[rgba(42,0,74,0.9)]
                      dark:hover:shadow-white'>
                         <Image src={icon} alt='' className='w-25 mx-auto  '/>
