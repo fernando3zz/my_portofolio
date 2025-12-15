@@ -12,14 +12,10 @@ export default function Home() {
 
   const [isDarkMode, setIsDarkMode] = useState(false);
   
-  useEffect(() => {
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && 
-    window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      setIsDarkMode(false);
-    }else{
-      setIsDarkMode(true);
-    }
-  }, []);
+useEffect(() => {
+  const theme = localStorage.getItem('theme');
+  setIsDarkMode(theme === 'dark');
+}, []);
 
   useEffect(() => {
     if(isDarkMode) {
