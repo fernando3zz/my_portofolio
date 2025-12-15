@@ -16,7 +16,7 @@ const Header = () => {
         initial={{ y: -20, opacity: 0}}
         whileInView={{ y: 0, opacity: 1}}
         transition={{ duration: 0.6, delay: 0.3}} 
-        className='flex  items-end gap-2  text-xl md:2xl mb-3 font-Ovo'>Hi ! I'm Fernando 
+        className='flex  items-end gap-2  text-xl md:2xl mb-3 font-Ovo'>Hallo, Saya Fernando
             <Image  src={assets.hand_icon} alt='' className='w-6 '/>
             </motion.h3>
             <motion.h1
@@ -30,7 +30,7 @@ const Header = () => {
                 whileInView={{ opacity: 1}}
                 transition={{ duration: 0.6, delay: 0.7 }}
                 className='max-w-2xl mx-auto font-Ovo'>
-                    I'm a frontend developer (React.js & Node.js) with a passion for crafting digital experiences that are fast, accessible, and visually appealing.
+                   Saya adalah seorang Frontend developer dengan fokus pada antarmuka modern, performa optimal, dan pengalaman pengguna yang baik.
                      </motion.p>
                      <div className='flex flex-col sm:flex-row items-center gap-4 mt-4'>
                         

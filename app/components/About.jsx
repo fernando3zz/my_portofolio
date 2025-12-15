@@ -7,21 +7,21 @@ const educationData = [
   {
     id: 1,
     institution: 'Universitas Komputer Indonesia (UNIKOM)',
-    degree: ' Bachelor of Computer Science',
+    degree: 'Sarjana Teknik Informatika',
     period: '2025 - Now',
     location: 'Bandung, Indonesia',
     status: 'Current',
-    description: "Pursuing a Bachelor's degree in Computer Science with focus on software development, algorithms, and data structures.",
+    description: "Mahasiswa Sarjana Teknik Informatika dengan fokus pada pengembangan perangkat lunak, algoritma, dan struktur data.",
     isGraduated: false
   },
   {
     id: 2,
     institution: 'SMK Negeri 1 Majalengka',
-    degree: 'Rpl (Rekayasa Perangkat Lunak) - Software Engineering',
+    degree: 'Rpl (Rekayasa Perangkat Lunak) ',
     period: '2022 - 2025',
     location: 'Majalengka, Indonesia',
     status: 'Graduated',
-    description: 'Graduated from a Software Engineering (RPL) program with core skills in programming, web development, and software development fundamentals.',
+    description: 'Lulusan program Rekayasa Perangkat Lunak (RPL) dengan kemampuan dasar di bidang pemrograman, pengembangan web, dan fundamental pengembangan perangkat lunak.',
     isGraduated: true
   }
 ];
@@ -62,7 +62,7 @@ const About = ({isDarkMode}) => {
         transition={{ duration: 0.5, delay: 0.3}}
         className="text-center mb-2 text-lg font-ovo"
       >
-        Introduction
+        Pengenalan
       </motion.h4>
       
       <motion.h2
@@ -71,7 +71,7 @@ const About = ({isDarkMode}) => {
         transition={{ duration: 0.5, delay: 0.5}}
         className="text-center text-5xl font-ovo mb-20"
       >
-        About me
+        Tentang Saya
       </motion.h2>
 
       {/* About Me Section - Image and Text side by side */}
@@ -104,9 +104,10 @@ const About = ({isDarkMode}) => {
           className="flex-1 w-full"  >
           {/* Description Text */}
           <p className="mb-10 font-ovo leading-relaxed text-base">
-            I'm a graduate of SMK Negeri 1 Majalengka majoring in Software Engineering.
-            I have internship experience as Front-End Developer at PT Svara Inovasi Indonesia with expertise in HTML, CSS, JavaScript, and React.
-            Accustomed to working in a team, fast learner, and ready to contribute in developing responsive and user-friendly web applications.
+            Saya lulusan SMK Negeri 1 Majalengka dengan jurusan Rekayasa Perangkat
+             Lunak Saya memiliki pengalaman magang sebagai Front-End Developer di PT Svara Inovasi Indonesia
+              dengan keahlian dalam HTML, CSS, JavaScript, dan React. Terbiasa bekerja dalam tim, cepat belajar,
+               dan siap berkontribusi dalam pengembangan aplikasi web yang responsif dan ramah pengguna.
           </p>
 
           {/* Education Background Section */}
@@ -119,8 +120,8 @@ const About = ({isDarkMode}) => {
             {/* Education Header */}
             <div className="mb-8">
               <h2 className="text-4xl font-ovo mb-3">
-                <span className="">Education</span>{' '}
-                <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>Background</span>
+                <span className="">Latar Belakang</span>{' '}
+                <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>Pendidikan</span>
               </h2>
             </div>
 
