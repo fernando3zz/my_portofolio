@@ -108,7 +108,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         ref={sideMenuRef} 
         className={`flex md:hidden flex-col gap-4 py-20 px-10 fixed top-0 bottom-0 w-64 z-[60] h-screen transition-all duration-500 shadow-2xl
           ${isMenuOpen ? 'right-0' : '-right-64'}
-          ${isDarkMode ? 'bg-[#2a004a] text-white' : 'bg-rose-50 text-black'}
+          ${isDarkMode ? 'bg-[#2a004a] text-white' : 'bg-white text-black'}
         `}
       >
         <div className='absolute top-6 right-6 cursor-pointer' onClick={closeMenu}>
