@@ -10,12 +10,12 @@ const Skills = () => {
       initial={{ opacity: 0}}
       whileInView={{ opacity: 1}}
       transition={{ duration: 1}}
-    id='services' className="w-full px-[12%] py-10 scroll-mt-20">
+    id='skills' className="w-full px-[12%] py-10 scroll-mt-20">
       <motion.h2
       initial={{ y: -20, opacity: 0}}
       whileInView={{ y: 0, opacity: 1}}
       transition={{ duration: 0.5, delay: 0.5 }} 
-      className="text-center text-5xl font-Ovo">Keahlian</motion.h2>
+      className="text-center text-5xl font-Ovo">Skills</motion.h2>
 
       <motion.div
       initial={{opacity: 0}}
@@ -24,7 +24,7 @@ const Skills = () => {
       className='text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo'>
         <Typewriter 
                   options={{
-                 strings: [" Ini adalah teknologi yang telah saya gunakan." ],
+                 strings: ["This is the Technology I have used." ],
                  autoStart: true,
                 loop: true,
                  }}

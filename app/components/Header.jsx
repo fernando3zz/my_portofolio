@@ -16,7 +16,7 @@ const Header = () => {
         initial={{ y: -20, opacity: 0}}
         whileInView={{ y: 0, opacity: 1}}
         transition={{ duration: 0.6, delay: 0.3}} 
-        className='flex  items-end gap-2  text-xl md:2xl mb-3 font-Ovo'>Hallo, Saya Fernando
+        className='flex  items-end gap-2  text-xl md:2xl mb-3 font-Ovo'>Hi ! I'm Fernando
             <Image  src={assets.hand_icon} alt='' className='w-6 '/>
             </motion.h3>
             <motion.h1
@@ -30,7 +30,7 @@ const Header = () => {
                 whileInView={{ opacity: 1}}
                 transition={{ duration: 0.6, delay: 0.7 }}
                 className='max-w-2xl mx-auto font-Ovo'>
-                   Saya adalah seorang Frontend developer dengan fokus pada antarmuka modern, performa optimal, dan pengalaman pengguna yang baik.
+                  I am a front-end developer with a focus on modern interfaces, optimal performance, and good user experience.
                      </motion.p>
                      <div className='flex flex-col sm:flex-row items-center gap-4 mt-4'>
                         
@@ -40,7 +40,7 @@ const Header = () => {
                         transition={{ duration: 0.6, delay: 1 }}
                          className='px-10 py-3 border border-white rounded-full hover:-translate-y-1 cursor-pointer
                           bg-black/80 text-white flex items-center gap-2 dark:bg-transparent mx-auto hover:bg-black duration-500  dark:border-[0.5px] dark:hover:bg-[rgba(42,0,74,0.9)]'> 
-                            Hubungi Saya
+                            Contact Me
                              <Image  src={assets.right_arrow_white} alt='' className='w-4 '/>
                              </motion.a>
                          
@@ -55,7 +55,7 @@ const Header = () => {
             items-center gap-2 bg-white dark:text-black shadow-sm cursor-pointer 
             hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-lightHover'
         > 
-      Resume
+      My Resume
           <Image src={assets.download_icon} alt='' className='w-4'/>
         </motion.a>
                      </div>

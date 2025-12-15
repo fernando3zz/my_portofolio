@@ -1,132 +1,177 @@
-import { assets } from '@/assets/assets'
-import Image from 'next/image'
-import React, { useEffect, useRef, useState } from 'react'
+"use client";
+
+import { assets } from "@/assets/assets";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
-  const [isScroll, setIsScroll] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const sideMenuRef = useRef(null)
+  const [isScroll, setIsScroll] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const sideMenuRef = useRef(null);
 
-  const openMenu = () => {
-    setIsMenuOpen(true)
-  }
-
-  const closeMenu = () => {
-    setIsMenuOpen(false)
-  }
+  const openMenu = () => setIsMenuOpen(true);
+  const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScroll(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
-      {/* Background gradient - hanya untuk light mode */}
-      <div className='fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden'>
-        <Image src={assets.header_bg_color} alt='header background' className='w-full' />
+      {/* Background Gradient (Light Mode Only) */}
+      <div className="fixed top-0 right-0 w-11/12 -z-10 -translate-y-[80%] dark:hidden">
+        <Image
+          src={assets.header_bg_color}
+          alt="header background"
+          className="w-full"
+        />
       </div>
 
-      {/* Overlay backdrop saat menu terbuka */}
+      {/* Overlay Backdrop */}
       {isMenuOpen && (
-        <div 
-          className='fixed inset-0 bg-black/50 z-40 md:hidden backdrop-blur-sm' 
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
           onClick={closeMenu}
         />
       )}
-      
-      {/* Navbar - Background lebih gelap saat scroll */}
-      <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300
-        ${isScroll 
-          ? "bg-white/80 backdrop-blur-lg shadow-sm dark:bg-dark-theme  dark:shadow-white/10" 
-          : ""
-        }`}>
-        
+
+      {/* Navbar */}
+      <nav
+        className={`relative w-full fixed px-5 lg:px-7 xl:px-[8%] py-4 flex items-center justify-between z-50 transition-all duration-300
+  ${
+    isScroll
+      ? "bg-white/80 backdrop-blur-lg shadow-sm dark:bg-dark-theme dark:shadow-white/10"
+      : ""
+  }`}
+      >
         {/* Logo */}
         <a href="#top">
-          <Image 
-            src={isDarkMode ? assets.logo_dark : assets.logo} 
-            alt='logo' 
-            className='w-28 cursor-pointer mr-14' 
+          <Image
+            src={isDarkMode ? assets.logo_dark : assets.logo}
+            alt="logo"
+            className="mr-14 w-28 cursor-pointer"
           />
         </a>
 
         {/* Desktop Menu */}
-        <ul className={`hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 transition-all duration-300 ${
-          isScroll 
-            ? "" 
-            : "bg-white/50 shadow-sm backdrop-blur-sm dark:bg-white/5 dark:border dark:border-white/50"
-        }`}>
-          <li><a className='font-Ovo' href="#top">Home</a></li>
-          <li><a className='font-Ovo' href="#about">About me</a></li>
-          <li><a className='font-Ovo' href="#services">Services</a></li>
-          <li><a className='font-Ovo' href="#work">My Work</a></li>
-          <li><a className='font-Ovo' href="#contact">Contact me</a></li>
+        <ul
+          className={`hidden md:flex items-center gap-6 lg:gap-7 rounded-full px-12 py-3 transition-all duration-300
+    absolute left-1/2 -translate-x-1/2
+    ${
+      isScroll
+        ? ""
+        : "bg-white/50 backdrop-blur-sm shadow-sm dark:border dark:border-white/50 dark:bg-white/5"
+    }
+  `}
+        >
+          <li>
+            <a href="#top" className="font-Ovo">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#about" className="font-Ovo">
+              About me
+            </a>
+          </li>
+          <li>
+            <a href="#skills" className="font-Ovo">
+              Skills
+            </a>
+          </li>
+          <li>
+            <a href="#work" className="font-Ovo">
+              My Portfolio
+            </a>
+          </li>
+          <li>
+            <a href="#contact" className="font-Ovo">
+              Contact me
+            </a>
+          </li>
         </ul>
 
-        {/* Action Buttons */}
-        <div className='flex items-center gap-4'>
-          <button onClick={() => setIsDarkMode(prev => !prev)} aria-label='Toggle dark mode'>
-            <Image 
-              src={isDarkMode ? assets.sun_icon : assets.moon_icon} 
-              alt='theme toggle' 
-              className='w-6' 
+        {/* Right Actions */}
+        <div className="flex items-center gap-4">
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setIsDarkMode((prev) => !prev)}
+            aria-label="Toggle dark mode"
+          >
+            <Image
+              src={isDarkMode ? assets.sun_icon : assets.moon_icon}
+              alt="theme toggle"
+              className="w-6"
             />
           </button>
 
-          {/* <a 
-            href="#contact" 
-            className='hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 font-Ovo dark:border-white/50 transition-colors'
+          {/* Mobile Menu Button */}
+          <button
+            className="ml-3 block md:hidden"
+            onClick={openMenu}
+            aria-label="Open menu"
           >
-            Contact
-            <Image 
-              src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon} 
-              alt='arrow' 
-              className='w-3' 
-            />
-          </a> */}
-
-          <button 
-            className='block md:hidden ml-3' 
-            onClick={openMenu} 
-            aria-label='Open menu'
-          >
-            <Image 
-              src={isDarkMode ? assets.menu_white : assets.menu_black} 
-              alt='menu' 
-              className='w-6' 
+            <Image
+              src={isDarkMode ? assets.menu_white : assets.menu_black}
+              alt="menu"
+              className="w-6"
             />
           </button>
         </div>
       </nav>
 
       {/* Mobile Menu */}
-      <ul 
-        ref={sideMenuRef} 
-        className={`flex md:hidden flex-col gap-4 py-20 px-10 fixed top-0 bottom-0 w-64 z-[60] h-screen transition-all duration-500 shadow-2xl
-          ${isMenuOpen ? 'right-0' : '-right-64'}
-          ${isDarkMode ? 'bg-[#2a004a] text-white' : 'bg-white text-black'}
+      <ul
+        ref={sideMenuRef}
+        className={`fixed top-0 bottom-0 z-[60] h-screen w-64 px-10 py-20 shadow-2xl transition-all duration-500 md:hidden
+          ${isMenuOpen ? "right-0" : "-right-64"}
+          ${isDarkMode ? "bg-[#2a004a] text-white" : "bg-white text-black"}
         `}
       >
-        <div className='absolute top-6 right-6 cursor-pointer' onClick={closeMenu}>
-          <Image 
-            src={isDarkMode ? assets.close_white : assets.close_black} 
-            alt='close menu' 
-            className='w-5' 
+        {/* Close Button */}
+        <div
+          className="absolute right-6 top-6 cursor-pointer"
+          onClick={closeMenu}
+        >
+          <Image
+            src={isDarkMode ? assets.close_white : assets.close_black}
+            alt="close menu"
+            className="w-5"
           />
         </div>
 
-        <li><a className='font-Ovo' onClick={closeMenu} href="#top">Home</a></li>
-        <li><a className='font-Ovo' onClick={closeMenu} href="#about">About me</a></li>
-        <li><a className='font-Ovo' onClick={closeMenu} href="#services">Services</a></li>
-        <li><a className='font-Ovo' onClick={closeMenu} href="#work">My Work</a></li>
-        <li><a className='font-Ovo' onClick={closeMenu} href="#contact">Contact me</a></li>
+        <li>
+          <a onClick={closeMenu} href="#top" className="font-Ovo">
+            Home
+          </a>
+        </li>
+        <li>
+          <a onClick={closeMenu} href="#about" className="font-Ovo">
+            About me
+          </a>
+        </li>
+        <li>
+          <a onClick={closeMenu} href="#skills" className="font-Ovo">
+            Skills
+          </a>
+        </li>
+        <li>
+          <a onClick={closeMenu} href="#work" className="font-Ovo">
+            My Portfolio
+          </a>
+        </li>
+        <li>
+          <a onClick={closeMenu} href="#contact" className="font-Ovo">
+            Contact me
+          </a>
+        </li>
       </ul>
     </>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

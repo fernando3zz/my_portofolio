@@ -91,22 +91,22 @@ export const assets = {
 export const workData = [
     {
         title: 'Officely',
-        description: "Situs web The Officely Company adalah platform digital yang secara profesional mewakili identitas perusahaan melalui desain modern, informatif, dan responsif.",
+        description: "The Officely Company website is a digital platform that represents the company's identity professionally through modern, informative, and responsive design.",
         bgImage: officely,
     },
     {
         title: 'Karomah',
-        description: 'Situs web Karomah adalah platform pembelajaran untuk mendokumentasikan aktivitas harian selama bulan Ramadan dengan desain modern dan responsif.',
+        description: 'The Karomah website is a learning platform for documenting daily activities during Ramadan with a modern and responsive design.',
         bgImage: karomah,
     },
     {
         title: 'PokeLib',
-        description: 'Pokelib adalah situs web katalog Pokémon yang memungkinkan Anda mengedit kartu Pokémon dengan desain yang sederhana, modern, dan responsif.',
+        description: 'Pokelib is a Pokémon catalogue website that allows you to edit Pokémon cards with a simple, modern, and responsive design.',
         bgImage: pokelib,
     },
     {
         title: 'Quote Random',
-        description: 'Quote Random Generator adalah sebuah situs web yang menampilkan kumpulan kutipan dari tokoh-tokoh berpengaruh dengan desain yang sederhana, modern, dan responsif.',
+        description: 'Quote Random Generator is a website that presents a collection of quotes from influential figures with a simple, modern, and responsive design.',
         bgImage: quote,
     },
 ]

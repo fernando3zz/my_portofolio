@@ -58,7 +58,7 @@ const Work = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-5xl font-ovo mb-4"
         >
-          Projek Unggulan Saya
+          Featured Projects
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0 }}
@@ -66,7 +66,7 @@ const Work = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className={`max-w-2xl mx-auto ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}
         >
-          Berikut adalah beberapa project yang telah saya kerjakan
+          Here are some projects I have worked on.
         </motion.p>
       </div>
       
@@ -182,7 +182,7 @@ const Work = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}
         >
-          Koleksi project terbaik saya
+          My best project collection
         </motion.p>
       </div>
       
@@ -317,7 +317,7 @@ const Work = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}
         >
-          Perjalanan project saya dari waktu ke waktu
+          My project journey over time
         </motion.p>
       </div>
       
@@ -445,10 +445,10 @@ const Work = ({ isDarkMode }) => {
           }`}
         >
           <h1 className={`text-2xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-            Pilih Style Layout Project
+            Select the Project Layout Style
           </h1>
           <p className={`mb-6 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Klik button di bawah untuk melihat berbagai style tampilan project
+            Click the button below to see various project display styles.
           </p>
           <div className="flex flex-wrap gap-4">
             <button

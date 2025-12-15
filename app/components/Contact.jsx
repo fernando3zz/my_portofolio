@@ -42,21 +42,20 @@ const Contact = () => {
       initial={{ y: -20, opacity: 0}}
         whileInView={{ y: 0, opacity: 1}}
         transition={{ duration: 0.5, delay: 0.3 }} 
-      className="text-center mb-2 text-lg font-Ovo">Mari Terhubung</motion.h4>
+      className="text-center mb-2 text-lg font-Ovo">Connect with me</motion.h4>
       
       <motion.h2 
       initial={{ y: -20, opacity: 0}}
       whileInView={{ y: 0, opacity: 1}}
       transition={{ duration: 0.5, delay: 0.5 }} 
-      className="text-center text-5xl font-Ovo">Hubungi Saya</motion.h2>
+      className="text-center text-5xl font-Ovo">Get in touch</motion.h2>
 
       <motion.p
       initial={{opacity: 0}}
       whileInView={{opacity: 1}}
       transition={{ duration: 0.5, delay: 0.7 }} 
       className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
-      Jika Anda tertarik untuk bekerja sama, berdiskusi, atau sekadar menyapa,
-      jangan ragu untuk menghubungi saya. Saya terbuka untuk berbagai peluang dan kolaborasi.
+      Open to collaboration, fresh ideas, and meaningful connections. Feel free to reach out anytime.
       </motion.p>
       <motion.form 
       initial={{ opacity: 0}}

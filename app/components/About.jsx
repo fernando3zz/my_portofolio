@@ -4,24 +4,24 @@ import { assets } from '@/assets/assets';
 import { motion } from 'motion/react';
 
 const educationData = [
-  {
+   {
     id: 1,
     institution: 'Universitas Komputer Indonesia (UNIKOM)',
-    degree: 'Sarjana Teknik Informatika',
+    degree: ' Bachelor of Computer Science',
     period: '2025 - Now',
     location: 'Bandung, Indonesia',
     status: 'Current',
-    description: "Mahasiswa Sarjana Teknik Informatika dengan fokus pada pengembangan perangkat lunak, algoritma, dan struktur data.",
+    description: "Pursuing a Bachelor's degree in Computer Science with focus on software development, algorithms, and data structures.",
     isGraduated: false
   },
   {
     id: 2,
     institution: 'SMK Negeri 1 Majalengka',
-    degree: 'Rpl (Rekayasa Perangkat Lunak) ',
+    degree: 'Rpl (Rekayasa Perangkat Lunak) - Software Engineering',
     period: '2022 - 2025',
     location: 'Majalengka, Indonesia',
     status: 'Graduated',
-    description: 'Lulusan program Rekayasa Perangkat Lunak (RPL) dengan kemampuan dasar di bidang pemrograman, pengembangan web, dan fundamental pengembangan perangkat lunak.',
+    description: 'Graduated from a Software Engineering (RPL) program with core skills in programming, web development, and software development fundamentals.',
     isGraduated: true
   }
 ];
@@ -62,7 +62,7 @@ const About = ({isDarkMode}) => {
         transition={{ duration: 0.5, delay: 0.3}}
         className="text-center mb-2 text-lg font-ovo"
       >
-        Pengenalan
+        Introduction
       </motion.h4>
       
       <motion.h2
@@ -71,7 +71,7 @@ const About = ({isDarkMode}) => {
         transition={{ duration: 0.5, delay: 0.5}}
         className="text-center text-5xl font-ovo mb-20"
       >
-        Tentang Saya
+         About me
       </motion.h2>
 
       {/* About Me Section - Image and Text side by side */}
@@ -104,10 +104,10 @@ const About = ({isDarkMode}) => {
           className="flex-1 w-full"  >
           {/* Description Text */}
           <p className="mb-10 font-ovo leading-relaxed text-base">
-            Saya lulusan SMK Negeri 1 Majalengka dengan jurusan Rekayasa Perangkat
-             Lunak Saya memiliki pengalaman magang sebagai Front-End Developer di PT Svara Inovasi Indonesia
-              dengan keahlian dalam HTML, CSS, JavaScript, dan React. Terbiasa bekerja dalam tim, cepat belajar,
-               dan siap berkontribusi dalam pengembangan aplikasi web yang responsif dan ramah pengguna.
+           A Software Engineering graduate from SMK Negeri 1 Majalengka
+            with internship experience as a Front-End Developer at PT Svara Inovasi Indonesia.
+             Skilled in HTML, CSS, JavaScript, and React, I enjoy working collaboratively, learning quickly,
+              and creating responsive, user-friendly web experiences.
           </p>
 
           {/* Education Background Section */}
@@ -120,8 +120,8 @@ const About = ({isDarkMode}) => {
             {/* Education Header */}
             <div className="mb-8">
               <h2 className="text-4xl font-ovo mb-3">
-                <span className="">Latar Belakang</span>{' '}
-                <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>Pendidikan</span>
+                <span className="">Education</span>{' '}
+                <span className={isDarkMode ? 'text-white' : 'text-gray-900'}>Background</span>
               </h2>
             </div>
 
