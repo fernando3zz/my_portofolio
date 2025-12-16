@@ -6,6 +6,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Works from './components/Work';
 import Footer from './components/Footer';
+import LoadingScreen from './components/LoadingScreen';
 import { useEffect, useState } from 'react';
 
 export default function Home() {
@@ -30,6 +31,9 @@ useEffect(() => {
 
   return (
     <>
+  {/* Loading Screen */}
+      <LoadingScreen isDarkMode={isDarkMode} />
+
     <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
     <Headers isDarkMode={isDarkMode} />
     <About isDarkMode={isDarkMode} />
