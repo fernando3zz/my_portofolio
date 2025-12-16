@@ -1,41 +1,66 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, ChevronRight } from 'lucide-react';
+import { ExternalLink, Github, ChevronRight, ChevronDown, LayoutGrid, Grid3x3, Clock } from 'lucide-react';
 import { workData } from '@/assets/assets';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 
 const Work = ({ isDarkMode }) => {
   const [activeLayout, setActiveLayout] = useState('grid');
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  // Layout options dengan icons
+  const layoutOptions = [
+    { 
+      id: 'grid', 
+      label: 'Grid Cards', 
+      subtitle: 'Classic layout',
+      icon: LayoutGrid 
+    },
+    { 
+      id: 'bento', 
+      label: 'Bento Grid', 
+      subtitle: 'Modern asymmetric',
+      icon: Grid3x3 
+    },
+    { 
+      id: 'timeline', 
+      label: 'Timeline', 
+      subtitle: 'Minimal list view',
+      icon: Clock 
+    }
+  ];
+
+  const activeOption = layoutOptions.find(opt => opt.id === activeLayout);
 
   // Merge workData dengan tags dan links tambahan
   const projects = [
     {
-      ...workData[0], // Officely
+      ...workData[0],
       tags: ["Typescript", "Node.js", "Tailwind"],
       link: 'https://officely-company-web-nando-officely-company-web.vercel.app/',
       github: 'https://github.com/fernando3zz/officely-company.git'
     },
     {
-      ...workData[1], // Karomah
+      ...workData[1],
       tags: ["Laravel", "Blade", "Tailwind", "Bootstrap"],
       link: 'https://karomah.e-agendakelas.com/login',
       github: '#'
     },
     {
-      ...workData[2], // PokeLib
+      ...workData[2],
       tags: ["JavaScript", "API", "Tailwind", "Vite"],
       link: 'https://pokelib-three.vercel.app/',
       github: 'https://github.com/fernando3zz/pokelib'
     },
     {
-      ...workData[3], // Quote Random
+      ...workData[3],
       tags: ["Vite", "JavaScript", "Tailwind", "API"],
       link: 'https://qoute-random-generator.vercel.app/',
       github: 'https://github.com/fernando3zz/qoute-random-generator'
     }
   ];
 
-  // Layout 1: Grid Cards dengan Hover Effect
+  // Layout components (GridLayout, BentoLayout, TimelineLayout tetap sama seperti sebelumnya)
   const GridLayout = () => (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -43,33 +68,6 @@ const Work = ({ isDarkMode }) => {
       transition={{ duration: 0.8 }}
       className="space-y-8"
     >
-      <div className="text-center mb-12">
-        <motion.h4 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-lg font-ovo mb-2"
-        >
-          My Portfolio
-        </motion.h4>
-        <motion.h2 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-5xl font-ovo mb-4"
-        >
-          Featured Projects
-        </motion.h2>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className={`max-w-2xl mx-auto ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}
-        >
-          Here are some projects I have worked on.
-        </motion.p>
-      </div>
-      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {projects.map((project, idx) => (
           <motion.div 
@@ -151,7 +149,6 @@ const Work = ({ isDarkMode }) => {
     </motion.div>
   );
 
-  // Layout 2: Bento Grid (Modern Asymmetric)
   const BentoLayout = () => (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -159,35 +156,7 @@ const Work = ({ isDarkMode }) => {
       transition={{ duration: 0.8 }}
       className="space-y-8"
     >
-      <div className="text-center mb-12">
-        <motion.h4 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-lg font-ovo mb-2"
-        >
-          My Portfolio
-        </motion.h4>
-        <motion.h2 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-5xl font-ovo mb-4"
-        >
-          My Work
-        </motion.h2>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}
-        >
-          My best project collection
-        </motion.p>
-      </div>
-      
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[300px]">
-        {/* Large Featured */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -232,7 +201,6 @@ const Work = ({ isDarkMode }) => {
           </div>
         </motion.div>
 
-        {/* Small Cards */}
         {projects.slice(1).map((project, idx) => (
           <motion.div 
             key={idx}
@@ -286,7 +254,6 @@ const Work = ({ isDarkMode }) => {
     </motion.div>
   );
 
-  // Layout 3: Timeline/List View
   const TimelineLayout = () => (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -294,33 +261,6 @@ const Work = ({ isDarkMode }) => {
       transition={{ duration: 0.8 }}
       className="max-w-4xl mx-auto space-y-8"
     >
-      <div className="text-center mb-12">
-        <motion.h4 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-lg font-ovo mb-2"
-        >
-          My Portfolio
-        </motion.h4>
-        <motion.h2 
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-5xl font-ovo mb-4"
-        >
-          Project Timeline
-        </motion.h2>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}
-        >
-          My project journey over time
-        </motion.p>
-      </div>
-      
       <div className="space-y-8">
         {projects.map((project, idx) => (
           <motion.div 
@@ -431,68 +371,124 @@ const Work = ({ isDarkMode }) => {
       transition={{ duration: 1 }}
       className="w-full px-[12%] py-10 scroll-mt-20"
     >
-      {/* Layout Selector */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-7xl mx-auto mb-12"
-      >
-        <div className={`rounded-xl shadow-lg p-6 border
-          ${isDarkMode 
-            ? 'bg-darkHover/30 border-white/20' 
-            : 'bg-white border-gray-200'
-          }`}
+      {/* Header Section */}
+      <div className="text-center mb-8">
+        <motion.h4 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-lg font-ovo mb-2"
         >
-          <h1 className={`text-2xl font-bold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-            Select the Project Layout Style
-          </h1>
-          <p className={`mb-6 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Click the button below to see various project display styles.
-          </p>
-          <div className="flex flex-wrap gap-4">
+          My Portfolio
+        </motion.h4>
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-5xl font-ovo mb-4"
+        >
+          Featured Projects
+        </motion.h2>
+        <motion.p 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className={`max-w-2xl mx-auto mb-6 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}
+        >
+          Here are some projects I have worked on.
+        </motion.p>
+
+        {/* Dropdown Filter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="flex justify-center"
+        >
+          <div className="relative w-full max-w-xs">
             <button
-              onClick={() => setActiveLayout('grid')}
-              className={`px-6 py-3 rounded-lg font-medium transition-all ${
-                activeLayout === 'grid'
-                  ? 'bg-blue-600 text-white shadow-lg'
-                  : isDarkMode
-                    ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className={`w-full px-5 py-3 rounded-xl flex items-center justify-between gap-3 transition-all shadow-md
+                ${isDarkMode
+                  ? 'bg-darkHover/50 hover:bg-darkHover/70 text-white border border-white/20'
+                  : 'bg-white hover:bg-gray-50 text-gray-900 border border-gray-200'
+                }`}
             >
-              Grid Cards (Classic)
+              <div className="flex items-center gap-3">
+                <activeOption.icon size={20} />
+                <div className="text-left">
+                  <div className="font-semibold">{activeOption.label}</div>
+                  <div className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+                    {activeOption.subtitle}
+                  </div>
+                </div>
+              </div>
+              <ChevronDown 
+                size={20} 
+                className={`transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`}
+              />
             </button>
-            <button
-              onClick={() => setActiveLayout('bento')}
-              className={`px-6 py-3 rounded-lg font-medium transition-all ${
-                activeLayout === 'bento'
-                  ? 'bg-blue-600 text-white shadow-lg'
-                  : isDarkMode
-                    ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-            >
-              Bento Grid (Modern)
-            </button>
-            <button
-              onClick={() => setActiveLayout('timeline')}
-              className={`px-6 py-3 rounded-lg font-medium transition-all ${
-                activeLayout === 'timeline'
-                  ? 'bg-blue-600 text-white shadow-lg'
-                  : isDarkMode
-                    ? 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-              }`}
-            >
-              Timeline (Minimal)
-            </button>
+
+            {/* Dropdown Menu */}
+            <AnimatePresence>
+              {isDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                  className={`absolute top-full mt-2 w-full rounded-xl shadow-2xl border overflow-hidden z-20
+                    ${isDarkMode
+                      ? 'bg-gray-800 border-white/20'
+                      : 'bg-white border-gray-200'
+                    }`}
+                >
+                  {layoutOptions.map((option) => (
+                    <button
+                      key={option.id}
+                      onClick={() => {
+                        setActiveLayout(option.id);
+                        setIsDropdownOpen(false);
+                      }}
+                      className={`w-full px-5 py-3 flex items-center gap-3 transition-colors
+                        ${activeLayout === option.id
+                          ? isDarkMode
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-blue-50 text-blue-600'
+                          : isDarkMode
+                            ? 'hover:bg-gray-700 text-gray-300'
+                            : 'hover:bg-gray-50 text-gray-900'
+                        }`}
+                    >
+                      <option.icon size={20} />
+                      <div className="text-left flex-1">
+                        <div className="font-medium">{option.label}</div>
+                        <div className={`text-xs ${
+                          activeLayout === option.id
+                            ? isDarkMode ? 'text-blue-200' : 'text-blue-500'
+                            : isDarkMode ? 'text-gray-500' : 'text-gray-500'
+                        }`}>
+                          {option.subtitle}
+                        </div>
+                      </div>
+                      {activeLayout === option.id && (
+                        <motion.div 
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          className="w-2 h-2 rounded-full bg-current" 
+                        />
+                      )}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* Dynamic Layout Display */}
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto mt-12">
         {activeLayout === 'grid' && <GridLayout />}
         {activeLayout === 'bento' && <BentoLayout />}
         {activeLayout === 'timeline' && <TimelineLayout />}
