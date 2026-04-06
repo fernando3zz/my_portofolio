@@ -43,6 +43,7 @@ import pokelib from './pokelib-1.png';
 import quote from './quote-1.png';
 import officely from './officely-1.png';
 import karomah from './karomah-1.png';
+import situcipanten from './situ-cipanten.png';
 
 export const assets = {
     user_image,
@@ -108,6 +109,11 @@ export const workData = [
         title: 'Quote Random',
         description: 'Quote Random Generator is a website that presents a collection of quotes from influential figures with a simple, modern, and responsive design.',
         bgImage: quote,
+    },
+    {
+        title: 'Situ Cipanten',
+        description: 'A modern and visually engaging website that showcases the beauty of Situ Cipanten. It features intuitive navigation, appealing visuals, and essential information to help users explore the destination and plan their visit easily.',
+        bgImage: situcipanten,
     },
 ]
 

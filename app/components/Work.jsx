@@ -57,8 +57,14 @@ const Work = ({ isDarkMode }) => {
       tags: ["Vite", "JavaScript", "Tailwind", "API"],
       link: 'https://qoute-random-generator.vercel.app/',
       github: 'https://github.com/fernando3zz/qoute-random-generator'
+    },
+    {
+      ...workData[4],
+      tags: ["Vite","React", "JavaScript", "Tailwind",],
+      link: 'https://situ-cipanten.vercel.app/',
+      github: 'https://github.com/nando1201/SituCipanten'
     }
-  ];
+  ];  
 
   // Layout components (GridLayout, BentoLayout, TimelineLayout tetap sama seperti sebelumnya)
   const GridLayout = () => (
